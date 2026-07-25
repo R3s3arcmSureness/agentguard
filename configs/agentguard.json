@@ -1,0 +1,45 @@
+{
+  "proxy_addr": "127.0.0.1:8899",
+  "discovery_interval": 5,
+  "fail_open": false,
+  "guardrails": {
+    "enabled": true,
+    "detect_pii": true,
+    "detect_secrets": true,
+    "detect_injection": true,
+    "on_secret": "block",
+    "on_pii": "redact",
+    "on_injection": "block"
+  },
+  "policy": {
+    "enabled": true,
+    "default_effect": "allow",
+    "rules": [
+      {
+        "name": "block-external-llm-from-vscode",
+        "process": "VS Code",
+        "endpoint": "api.openai.com",
+        "tool": "*",
+        "effect": "deny"
+      },
+      {
+        "name": "allow-local-ollama",
+        "process": "*",
+        "endpoint": "*11434",
+        "tool": "*",
+        "effect": "allow"
+      }
+    ]
+  },
+  "audit": {
+    "enabled": true,
+    "file": "agentguard-audit.log",
+    "console": true
+  },
+  "sandbox": {
+    "enabled": true,
+    "work_dir": "",
+    "timeout_sec": 30,
+    "allowed_cmds": ["python", "node", "go"]
+  }
+}
